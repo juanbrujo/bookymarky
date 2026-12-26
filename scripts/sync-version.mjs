@@ -1,20 +1,26 @@
 /**
- * Keeps the extension's version equal to package.json. It runs inside `npm version`.
+ * Copies the version of package.json to the extension and the app. It runs inside `npm version`.
  * Usage: node scripts/sync-version.mjs [--check]. With --check it only fails when they differ.
  */
 import { readFile, writeFile } from "node:fs/promises";
 
-const MANIFEST = "extension/manifest.json";
 const { version } = JSON.parse(await readFile("package.json", "utf8"));
-const manifest = await readFile(MANIFEST, "utf8");
-const current = JSON.parse(manifest).version;
+/** Files that carry the version, and the text around it. */
+const TARGETS = [
+  ["extension/manifest.json", /("version": ")([^"]+)/],
+  ["public/app/version.js", /(VERSION = ")([^"]+)/],
+];
 
-if (process.argv.includes("--check")) {
-  if (current !== version) {
-    console.error(`${MANIFEST} is ${current} and package.json is ${version}. Run: node scripts/sync-version.mjs`);
-    process.exit(1);
+for (const [file, pattern] of TARGETS) {
+  const text = await readFile(file, "utf8");
+  const current = text.match(pattern)?.[2];
+  if (!current) throw new Error(`${file} has no version`);
+  if (current === version) continue;
+  if (process.argv.includes("--check")) {
+    console.error(`${file} is ${current} and package.json is ${version}. Run: node scripts/sync-version.mjs`);
+    process.exitCode = 1;
+  } else {
+    await writeFile(file, text.replace(pattern, `$1${version}`));
+    console.log(`${file} ${version}`);
   }
-} else {
-  await writeFile(MANIFEST, manifest.replace(`"version": "${current}"`, `"version": "${version}"`));
-  console.log(`${MANIFEST} ${version}`);
 }

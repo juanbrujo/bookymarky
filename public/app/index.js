@@ -4,7 +4,7 @@
  * @module
  */
 
-import { api, h, hostOf, registerWorker, toast } from "./core.js";
+import { about, api, h, hostOf, registerWorker, toast } from "./core.js";
 import { bookmarkForm, holdButton, toggleArchive } from "./form.js";
 import { icon } from "./icons.js";
 import {
@@ -35,6 +35,8 @@ const ROW_GAP = 24;
 const MIN_RATIO = 0.62;
 /** Cloudflare's free plan allows one screenshot every 10 seconds. */
 const CAPTURE_PAUSE_MS = 11_000;
+/** How long the check stays after copying a link. */
+const COPIED_MS = 1600;
 const SORTS = ["recent", "oldest", "title"];
 
 const query = new URLSearchParams(location.search);
@@ -112,7 +114,42 @@ function coverOf(bookmark, host) {
 }
 
 /**
- * Creates the buttons of a card: archive or restore, edit, and delete.
+ * Creates the button that copies a bookmark's link. The icon turns into a check for a moment (georg-ds: Copy button).
+ *
+ * @param {Bookmark} bookmark
+ * @returns {HTMLElement}
+ */
+function copyButton(bookmark) {
+  let timer;
+  const swap = h("span", { class: "g-copy-swap" }, icon("link"), icon("check"));
+  swap.firstElementChild.classList.add("g-copy-idle");
+  swap.lastElementChild.classList.add("g-copy-done");
+  const button = h(
+    "button",
+    {
+      type: "button",
+      class: "g-button g-button-icon g-copy",
+      title: "Copy link",
+      "aria-label": `Copy link of ${bookmark.title}`,
+      onclick: async () => {
+        try {
+          await navigator.clipboard.writeText(bookmark.url);
+        } catch {
+          return toast("Couldn't copy the link");
+        }
+        button.dataset.copied = "";
+        clearTimeout(timer);
+        timer = setTimeout(() => delete button.dataset.copied, COPIED_MS);
+        toast("Link copied");
+      },
+    },
+    swap,
+  );
+  return button;
+}
+
+/**
+ * Creates the buttons of a card: copy link, archive or restore, edit, and delete.
  *
  * @param {Bookmark} bookmark
  * @returns {HTMLElement}
@@ -149,6 +186,7 @@ function cardActions(bookmark) {
   return h(
     "div",
     { class: "cardactions" },
+    copyButton(bookmark),
     small(bookmark.archived_at ? "restore" : "archive", verb, ({ currentTarget }) =>
       run(currentTarget, () => toggleArchive(bookmark), bookmark.archived_at ? "restored" : "archived"),
     ),
@@ -647,7 +685,7 @@ function openForm(options) {
  * @returns {string} A `javascript:` URL tied to this address.
  */
 function bookmarklet() {
-  const code = `(()=>{const d=document,m=d.querySelector('meta[property="og:image"],meta[name="twitter:image"]'),i=[...d.images].filter(e=>e.naturalWidth>=300&&e.naturalHeight>=200).sort((a,b)=>b.width*b.height-a.width*a.height)[0],u=${JSON.stringify(location.origin)}+"/save#"+new URLSearchParams({url:location.href,title:d.title,text:String(getSelection()).slice(0,1000),image:m&&m.content||i&&i.currentSrc.slice(0,3000)||""});window.open(u,"bookymarky","width=480,height=780")||(location.href=u)})()`;
+  const code = `(()=>{const d=document,m=d.querySelector('meta[property="og:image"],meta[name="twitter:image"]'),i=[...d.images].filter(e=>e.naturalWidth>=300&&e.naturalHeight>=200).sort((a,b)=>b.width*b.height-a.width*a.height)[0],u=${JSON.stringify(location.origin)}+"/save#"+new URLSearchParams({url:location.href,title:d.title,text:String(getSelection()).slice(0,1000),image:m&&m.content||i&&i.currentSrc.slice(0,3000)||""});window.open(u,"bookymarky","width=480,height=700")||(location.href=u)})()`;
   return `javascript:${encodeURIComponent(code)}`;
 }
 
@@ -915,6 +953,7 @@ function openSettings() {
           "Sign out",
         ),
       ),
+      about(),
     ),
     "Settings",
   );

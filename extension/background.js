@@ -6,7 +6,7 @@
 
 import { getServer } from "./settings.js";
 
-const POPUP = { width: 480, height: 860 };
+const POPUP = { width: 480, height: 720 };
 
 /**
  * Runs on the page, only when asked to save it: reads the title, the selected text and the best image it already shows.

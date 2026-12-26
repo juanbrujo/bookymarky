@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
+### Added
+
+- A button on each card that copies its link.
+- The installed version and a link to the source code, in the sign-in dialog and in Settings.
+- Installation steps for Ardia, and how to update the extension.
+
+### Changed
+
+- The note is folded in the form until you open it, and open when the bookmark already has one. The save window is shorter.
+
 ## [1.0.0] - 2026-12-25
 
 First public release.
@@ -23,5 +35,6 @@ First public release.
 - Import from mymind's `cards.csv`, and a JSON backup that can be restored.
 - Light and dark themes with five accent colors, and motion that respects the reduced motion setting.
 
-[Unreleased]: https://github.com/juanbrujo/bookymarky/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/juanbrujo/bookymarky/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/juanbrujo/bookymarky/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/juanbrujo/bookymarky/releases/tag/v1.0.0

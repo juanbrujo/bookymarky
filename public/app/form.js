@@ -5,6 +5,7 @@
  */
 
 import { api, h, hostOf } from "./core.js";
+import { icon } from "./icons.js";
 import { busy, enterChip, leaveChip, shake } from "./motion.js";
 
 const HOLD_MS = 900;
@@ -344,9 +345,19 @@ export function bookmarkForm({ bookmark = null, url = "", title = "", text = "",
   });
   const noteInput = h(
     "textarea",
-    { class: "g-input", id: "f-note", rows: "3", maxlength: "5000" },
+    { class: "g-input", rows: "3", maxlength: "5000", "aria-label": "Note" },
     bookmark?.note ?? "",
   );
+  /** Folded unless there is something written, so the form stays short. */
+  const note = h(
+    "details",
+    { class: "note-field", open: Boolean(bookmark?.note) },
+    h("summary", { class: "g-label" }, icon("chevron"), "Note"),
+    noteInput,
+  );
+  note.querySelector("summary").addEventListener("click", () => {
+    if (!note.open) requestAnimationFrame(() => noteInput.focus());
+  });
   const tags = tagEditor(bookmark?.tags ?? []);
   const cover = coverPicker();
   const heading = h("h2", {}, bookmark ? "Edit" : "Save link");
@@ -394,6 +405,7 @@ export function bookmarkForm({ bookmark = null, url = "", title = "", text = "",
     urlInput.readOnly = true;
     titleInput.value = existing.title;
     noteInput.value = existing.note;
+    note.open = Boolean(existing.note);
     tags.set([...new Set([...existing.tags, ...tags.value()])]);
     tags.propose([]);
     cover.saved(existing);
@@ -491,7 +503,7 @@ export function bookmarkForm({ bookmark = null, url = "", title = "", text = "",
     field("f-url", "Link", urlInput),
     field("f-title", "Title", titleInput),
     tags.el,
-    field("f-note", "Note", noteInput),
+    note,
     message,
     h("div", { class: "buttons" }, submit, h("div", { class: "buttons" }, archive, remove)),
   );

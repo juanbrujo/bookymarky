@@ -1,5 +1,5 @@
 // Only the interface is cached. Bookmarks (/api) never are.
-const CACHE = "shell-v5";
+const CACHE = "shell-v6";
 const SHELL = [
   "/",
   "/save",
@@ -16,6 +16,7 @@ const SHELL = [
   "/app/start.js",
   "/app/styles.css",
   "/app/core.js",
+  "/app/version.js",
   "/app/icons.js",
   "/app/form.js",
   "/app/index.js",

@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { VERSION } from "../../public/app/version.js";
 import { PASSWORD } from "./settings";
 
 const LIBRARY = [
@@ -22,6 +23,8 @@ test.beforeEach(async ({ page, baseURL }) => {
 test("asks for the password and explains a wrong one", async ({ page, context }) => {
   await context.clearCookies();
   await page.goto("/");
+  await expect(page.getByText(`v${VERSION}`)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Source on GitHub" })).toBeVisible();
   await page.getByLabel("Password").fill("not the password");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page.getByRole("alert")).toHaveText("Wrong password");
@@ -95,6 +98,35 @@ test("archives, restores and deletes a bookmark", async ({ page, isMobile }) => 
   await expect.poll(() => titles(page)).toEqual(["Alpha fonts", "Gamma styles"]);
 });
 
+test("copies a link from the card", async ({ page, context, isMobile }) => {
+  test.skip(isMobile, "On a phone only Edit stays on the card");
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/");
+  await cardOf(page, "Beta recipes").hover();
+  await page.getByRole("button", { name: "Copy link of Beta recipes" }).click();
+  await expect(page.getByText("Link copied")).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("https://beta.invalid/");
+});
+
+test("keeps the note folded until it is needed", async ({ page }) => {
+  const edit = async () => {
+    await cardOf(page, "Beta recipes").hover();
+    await page.getByRole("button", { name: "Edit Beta recipes" }).click();
+  };
+  const note = page.getByRole("textbox", { name: "Note" });
+  await page.goto("/");
+  await edit();
+  await expect(note).toBeHidden();
+  await page.locator("summary", { hasText: "Note" }).click();
+  await expect(note).toBeFocused();
+  await note.fill("For Sundays");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await edit();
+  await expect(note).toHaveValue("For Sundays");
+  await expect(note).toBeVisible();
+});
+
 test("the save window takes the link from the fragment and removes it from the address", async ({ page }) => {
   await page.goto(`/save#${new URLSearchParams({ url: "https://epsilon.invalid/", title: "Epsilon" })}`);
   await expect(page.getByLabel("Link", { exact: true })).toHaveValue("https://epsilon.invalid/");
@@ -108,6 +140,7 @@ test("Settings opens without the page scrolling sideways", async ({ page }) => {
   await page.getByRole("button", { name: "Settings" }).click();
   await expect(page.getByRole("heading", { name: "Settings" })).toBeVisible();
   await expect(page.getByText("tags would become")).toBeVisible();
+  await expect(page.getByText(`v${VERSION}`)).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });

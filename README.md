@@ -68,9 +68,13 @@ Set `APP_PASSWORD`, with 12 characters or more. It stops working once the three 
 It works in Chrome and other Chromium browsers.
 
 1. Download the extension from the [latest release](https://github.com/juanbrujo/bookymarky/releases/latest) and unzip it, or use the `extension/` folder of this repository.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the folder.
-4. Enter the address of your bookymarky in the page that opens. You can change it later in the extension's **Options**.
+2. Load that folder:
+   - **Chrome, Edge or Brave:** open `chrome://extensions`, turn on **Developer mode** and choose **Load unpacked**.
+   - **Ardia:** open **Settings → Extensions** and choose **Load Unpacked**.
+3. Enter the address of your bookymarky in the page that opens. You can change it later in the extension's **Options**.
+4. Pin the icon to the toolbar: browsers hide new extensions at first.
+
+Keep the folder where it is, because the browser loads the extension from there. To update it, replace the files and press **Reload** on the extension.
 
 The icon or `Alt+Shift+B` saves the current page. Right-click a link to save it without opening it.
 

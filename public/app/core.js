@@ -5,6 +5,9 @@
  */
 
 import { busy, closeDialog, enterDialog, shake } from "./motion.js";
+import { VERSION } from "./version.js";
+
+const REPOSITORY = "https://github.com/juanbrujo/bookymarky";
 
 /**
  * Creates an element without innerHTML: saved text is always inserted as text.
@@ -141,10 +144,24 @@ function askGoogle() {
       h("h1", { id: "login-title" }, "bookymarky"),
       h("a", { class: "g-button g-button-primary", href: `/api/auth/google?back=${back}` }, "Sign in with Google"),
       h("p", { class: "g-hint", "data-tone": "danger", role: "alert" }, loginError),
+      about(),
     ),
   );
   return new Promise(() => {});
 }
+
+/**
+ * Creates the line with the installed version and the link to the source code.
+ *
+ * @returns {HTMLElement}
+ */
+export const about = () =>
+  h(
+    "p",
+    { class: "about g-hint" },
+    `v${VERSION} · `,
+    h("a", { href: REPOSITORY, target: "_blank", rel: "noopener noreferrer" }, "Source on GitHub"),
+  );
 
 /**
  * Asks for the password until it is right.
@@ -194,6 +211,7 @@ function askPassword() {
         input,
         message,
         button,
+        about(),
       ),
     );
     input.focus();

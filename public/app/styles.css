@@ -490,6 +490,39 @@ dialog.login::backdrop {
   justify-content: space-between;
   gap: 8px;
 }
+.note-field summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin-left: -3px;
+  border-radius: var(--r-1);
+  cursor: pointer;
+  list-style: none;
+}
+.note-field summary::-webkit-details-marker {
+  display: none;
+}
+.note-field summary svg {
+  color: var(--text-3);
+  transition: transform var(--dur-1) var(--ease-out);
+}
+.note-field[open] summary svg {
+  transform: rotate(90deg);
+}
+.note-field .g-input {
+  margin-top: 6px;
+}
+.about a {
+  color: inherit;
+}
+.about a:hover {
+  color: var(--text);
+}
+.login-form .about {
+  margin-top: 6px;
+  text-align: center;
+}
 .hold {
   position: relative;
   overflow: hidden;
