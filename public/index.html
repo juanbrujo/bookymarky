@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/192.png">
+  <link rel="apple-touch-icon" href="/icons/180.png">
+  <link rel="stylesheet" href="/ds/fonts.css">
+  <link rel="stylesheet" href="/ds/georg.css">
+  <link rel="stylesheet" href="/ds/components.css">
+  <link rel="stylesheet" href="/app/styles.css">
+  <!-- No defer: the theme is resolved before the first paint -->
+  <script src="/app/start.js"></script>
+  <script src="/ds/georg-theme.js"></script>
+  <script src="/ds/georg-toast.js" defer></script>
+  <link rel="modulepreload" href="/app/motion.js">
+  <link rel="modulepreload" href="/ds/motion.js">
+  <title>bookymarky</title>
+  <script type="module" src="/app/index.js"></script>
+</head>
+<body>
+  <div id="app" hidden>
+    <header class="top">
+      <a class="display brand" href="/">bookymarky</a>
+      <div class="search">
+        <input id="search" class="g-input" type="search" placeholder="Search bookmarks" aria-label="Search bookmarks" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <kbd class="g-kbd" aria-hidden="true">/</kbd>
+      </div>
+      <div class="actions">
+        <select id="sort" class="g-input" aria-label="Sort by">
+          <option value="recent">Newest</option>
+          <option value="oldest">Oldest</option>
+          <option value="title">Title, A to Z</option>
+        </select>
+        <div id="view" class="g-segmented" role="radiogroup" aria-label="View"></div>
+        <button id="settings" class="g-button g-button-icon" type="button" aria-label="Settings"></button>
+        <button id="add" class="g-button g-button-primary" type="button">Save link</button>
+      </div>
+    </header>
+    <nav id="tags" class="tagbar" aria-label="Filter by tag"></nav>
+    <main>
+      <div class="statusline"><p id="status" role="status"></p><p id="covers" class="g-status" data-status="live" hidden></p><button id="archive" class="g-button g-button-ghost g-button-small" type="button"></button></div>
+      <div id="results" class="grid"></div>
+      <div id="sentinel"></div>
+    </main>
+  </div>
+  <noscript>bookymarky needs JavaScript.</noscript>
+</body>
+</html>

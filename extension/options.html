@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extension · bookymarky</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="ds/georg.css">
+  <link rel="stylesheet" href="ds/components.css">
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <main>
+    <h1>bookymarky extension</h1>
+    <form id="form">
+      <div class="g-field">
+        <label class="g-label" for="server">Your bookymarky address</label>
+        <input class="g-input" id="server" type="text" inputmode="url" autocomplete="off" spellcheck="false" required aria-describedby="status">
+        <p class="g-hint" id="status" role="status"></p>
+      </div>
+      <button class="g-button g-button-primary" type="submit"><span>Save</span></button>
+    </form>
+    <section>
+      <h2>How to use it</h2>
+      <p>Click the icon to save the current page, or press <kbd class="g-kbd">Alt+Shift+B</kbd> (<kbd class="g-kbd">⌥⇧B</kbd> on Mac).</p>
+      <p>To save a link without opening it, right-click it.</p>
+    </section>
+  </main>
+</body>
+</html>

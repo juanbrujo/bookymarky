@@ -1,0 +1,17 @@
+{
+  // Checks the browser code and its JSDoc types. Nothing is compiled.
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": ["chrome"],
+    "paths": { "/ds/motion.js": ["./types/ds-motion.d.ts"] },
+    "allowJs": true,
+    "checkJs": true,
+    "strict": false,
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": ["public/app", "extension/*.js", "types"]
+}

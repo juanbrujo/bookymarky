@@ -1,0 +1,756 @@
+/* bookymarky's own styles. Tokens and g-* components come from /ds (georg-ds). */
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+:root {
+  --gutter: clamp(16px, 2.5vw, 32px);
+  background: var(--bg);
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+button.g-chip {
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-1),
+    color var(--dur-1),
+    scale var(--dur-1) var(--ease-out);
+}
+button.g-chip:active {
+  scale: 0.97;
+}
+.pop {
+  display: inline-block;
+}
+button.g-chip:not([data-tone]):hover {
+  border-color: var(--border-control);
+  color: var(--text);
+}
+.g-hint:empty {
+  display: none;
+}
+
+/* Header */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: calc(12px + env(safe-area-inset-top)) var(--gutter) 12px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.brand {
+  font-size: 17px;
+  color: var(--text);
+  text-decoration: none;
+}
+.search {
+  position: relative;
+  flex: 1;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.search > svg {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--text-3);
+  pointer-events: none;
+}
+.search > .g-kbd {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  translate: 0 -50%;
+}
+.search > .g-input:focus ~ .g-kbd,
+.search > .g-input:not(:placeholder-shown) ~ .g-kbd {
+  display: none;
+}
+#search {
+  min-height: 38px;
+  padding-left: 36px;
+  border-radius: var(--r-2);
+  font-size: var(--text-md);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#sort {
+  width: auto;
+  min-height: 30px;
+  padding-block: 0;
+  font-size: var(--text-sm);
+}
+
+/* Tags */
+.tagbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px var(--gutter) 0;
+}
+.taglist {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 3px;
+  margin: -3px;
+  scrollbar-width: none;
+}
+.taglist .g-chip {
+  flex: none;
+  height: 26px;
+  padding: 0 10px;
+  font-size: var(--text-sm);
+}
+.taglist .g-chip:not([data-tone]) .mono {
+  color: var(--text-3);
+  font-size: var(--text-xs);
+}
+.tagbar > .g-button {
+  flex: none;
+}
+.tagbar.open {
+  align-items: flex-start;
+}
+.tagbar.open .taglist {
+  flex-wrap: wrap;
+  max-height: 45dvh;
+  overflow-y: auto;
+}
+
+main {
+  padding: 0 var(--gutter) calc(48px + env(safe-area-inset-bottom));
+}
+.statusline {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  color: var(--text-3);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+#archive {
+  margin-left: auto;
+}
+
+/* Cards */
+.card {
+  position: relative;
+  min-width: 0;
+}
+.main {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--r-3);
+}
+.main:focus-visible {
+  border-radius: var(--r-3);
+}
+.cover {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 1.9);
+  border-radius: var(--r-3);
+  background: var(--bg-sunken);
+}
+/* The border sits on top of the image, so it also outlines covers that match the background. */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: inherit;
+  transition: border-color var(--dur-1);
+}
+.main:hover .cover::after {
+  border-color: var(--border-control);
+}
+.cover img,
+.preview img {
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+.arriving {
+  opacity: 0;
+}
+/* Wash over a new bookmark (georg-ds: New arrival) */
+.wash {
+  position: absolute;
+  inset: -8px;
+  border-radius: calc(var(--r-3) + 8px);
+  background: var(--accent-soft);
+  pointer-events: none;
+}
+.count {
+  display: inline-block;
+}
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.cover.plain {
+  display: flex;
+  align-items: flex-end;
+  padding: 16px;
+  aspect-ratio: 2.4;
+  color: var(--text-2);
+}
+.plain .display {
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+.text {
+  display: grid;
+  gap: 3px;
+  padding: 10px 2px 0;
+}
+.title {
+  font-weight: 500;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.meta {
+  color: var(--text-3);
+  font-size: var(--text-xs);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.note {
+  padding: 6px 2px 0;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.cardtags {
+  display: flex;
+  gap: 4px;
+  padding: 8px 2px 0;
+  overflow: hidden;
+}
+.cardtags:empty {
+  display: none;
+}
+.cardtags .g-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 18px;
+}
+.cardtags .g-chip:focus-visible {
+  outline-offset: -2px;
+}
+
+.grid {
+  position: relative;
+}
+.grid .card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--column, 100%);
+}
+.cardactions {
+  display: flex;
+  gap: 4px;
+}
+.grid .cardactions {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+  transition: opacity var(--dur-1);
+}
+.grid .card:hover .cardactions,
+.grid .cardactions:focus-within {
+  opacity: 1;
+}
+
+.list {
+  position: relative;
+}
+.list .card[inert] {
+  position: absolute;
+  inset-inline: 0;
+}
+.list .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.list .main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.list .cover {
+  flex: none;
+  width: 112px;
+  aspect-ratio: 1.9;
+  border-radius: var(--r-1);
+}
+.list .plain {
+  padding: 6px;
+}
+.list .plain .display {
+  font-family: var(--font);
+  font-size: var(--text-xs);
+}
+.list .text {
+  padding: 0;
+  min-width: 0;
+}
+.list .title {
+  -webkit-line-clamp: 1;
+}
+.list .main:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.list .note {
+  display: none;
+}
+.list .cardtags {
+  grid-column: 2;
+  padding: 0;
+}
+.list .cardactions {
+  grid-column: 3;
+}
+
+/* Dialogs and forms */
+dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-3);
+  background: var(--bg-elev);
+  color: var(--text);
+  box-shadow: var(--shadow-3);
+}
+dialog::backdrop {
+  background: rgb(10 10 12 / 0.6);
+  backdrop-filter: blur(2px);
+  animation: backdrop-in var(--dur-2) var(--ease-out);
+  transition: opacity 160ms var(--ease-out);
+}
+dialog.leaving::backdrop {
+  opacity: 0;
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+.handle {
+  display: none;
+}
+dialog.login {
+  width: min(320px, calc(100vw - 24px));
+  padding: 24px;
+}
+dialog.login::backdrop {
+  background: none;
+  backdrop-filter: none;
+}
+/* Behind the sign-in dialog. The sky in CSS shows while WebGL starts, or when it is not available. */
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#101939, #16224d 70%, #1c3457);
+}
+.login-form {
+  display: grid;
+  gap: 10px;
+}
+.close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.bookmark-form {
+  display: grid;
+  gap: 16px;
+}
+.bookmark-form .g-field {
+  min-width: 0;
+}
+.g-input[readonly] {
+  color: var(--text-3);
+  background: var(--bg-sunken);
+}
+.preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-2);
+  background: var(--bg-sunken);
+}
+.preview {
+  min-height: 222px;
+}
+.preview > .g-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  padding: 16px;
+  text-align: center;
+}
+.preview img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+}
+.preview .g-button {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.chips > div {
+  display: contents;
+}
+.chips:not(:has(button, span)) {
+  display: none;
+}
+/* Reserved space: proposals arrive without moving the Save button. */
+.new .chips {
+  display: flex;
+  min-height: 26px;
+}
+.chips button.g-chip {
+  height: 26px;
+  padding: 0 10px;
+  font-size: var(--text-sm);
+}
+.chips .proposal .g-hint {
+  margin-left: 6px;
+}
+.chips .proposal {
+  border-style: dashed;
+  border-color: var(--border-control);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.hold {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.hold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--danger-soft);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms var(--ease-out);
+}
+.hold.holding::before {
+  transform: scaleX(1);
+  transition: transform 900ms linear;
+}
+.hold > * {
+  position: relative;
+}
+
+/* georg.css shortens every transition; cards drop them, because the layout measures their height the instant it changes. */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card * {
+    transition: none !important;
+  }
+}
+/* A linear fill with reduced motion too: it shows how much is left, it is not decoration. */
+@media (prefers-reduced-motion: reduce) {
+  .hold.holding::before {
+    transition-duration: 900ms !important;
+  }
+}
+
+/* The thumb slides, so the chosen option's own background is turned off. */
+.g-segmented {
+  position: relative;
+}
+.thumb {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 0;
+  border-radius: 6px;
+  background: var(--bg-elev);
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+}
+.g-segmented:has(> .thumb) > .g-segment:has(> input:checked) {
+  background: none;
+  box-shadow: none;
+}
+
+.settings {
+  display: grid;
+  gap: 22px;
+}
+.settings section {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.settings p:not(.g-hint) {
+  color: var(--text-2);
+}
+.settings code {
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-1);
+  background: var(--bg-sunken);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.bookmarklet {
+  cursor: grab;
+}
+.appearance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.swatches {
+  display: flex;
+  gap: 12px;
+}
+.swatch {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+  transition: scale var(--dur-2) var(--ease-spring);
+}
+.swatch:checked {
+  scale: 1.08;
+  box-shadow:
+    0 0 0 2px var(--bg-elev),
+    0 0 0 4px var(--swatch);
+}
+.swatch:focus-visible {
+  border-radius: 50%;
+  outline-offset: 5px;
+}
+.purple {
+  --swatch: var(--accent-purple);
+}
+.fuchsia {
+  --swatch: var(--accent-fuchsia);
+}
+.green {
+  --swatch: var(--accent-green);
+}
+.blue {
+  --swatch: var(--accent-blue);
+}
+.orange {
+  --swatch: var(--accent-orange);
+}
+
+.savepage main {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) 20px 32px;
+}
+
+@media (max-width: 760px) {
+  .top {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand {
+    flex: 1;
+  }
+  .search {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: none;
+  }
+  .search > .g-kbd {
+    display: none;
+  }
+  .actions {
+    gap: 6px;
+  }
+  #sort {
+    max-width: 8.5rem;
+  }
+  .list .card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0;
+  }
+  .list .cardtags {
+    display: none;
+  }
+  .list .cardactions {
+    grid-column: 2;
+  }
+}
+@media (max-width: 480px) {
+  dialog.sheet {
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - 48px);
+    margin: auto 0 0;
+    padding-top: 28px;
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 60px 0 var(--bg-elev);
+  }
+  .sheet .handle {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 28px;
+    touch-action: none;
+    cursor: grab;
+  }
+  .handle::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 9px;
+    width: 36px;
+    height: 4px;
+    translate: -50% 0;
+    border-radius: var(--r-pill);
+    background: var(--border-control);
+  }
+  .sheet .close {
+    top: 22px;
+  }
+  .top {
+    row-gap: 8px;
+  }
+  .brand {
+    flex: 1 0 100%;
+  }
+  .actions {
+    flex: 1;
+    order: 4;
+    min-width: 0;
+  }
+  #sort {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .actions .g-button-primary {
+    margin-left: auto;
+  }
+}
+/* Touch: larger targets, text that does not trigger zoom on iOS, and actions always visible. */
+@media (pointer: coarse) {
+  .g-input,
+  #sort,
+  #search {
+    font-size: 16px;
+  }
+  .g-button,
+  .g-input,
+  #sort {
+    min-height: 40px;
+  }
+  .g-button-icon {
+    width: 40px;
+  }
+  .g-segment {
+    min-height: 34px;
+    min-width: 38px;
+  }
+  .taglist .g-chip,
+  .chips button.g-chip {
+    height: 36px;
+    padding: 0 14px;
+  }
+  .new .chips {
+    min-height: 36px;
+  }
+  .cardtags .g-chip {
+    height: 28px;
+    line-height: 26px;
+  }
+  .swatch {
+    width: 28px;
+    height: 28px;
+  }
+  /* Only Edit stays on the cover, so the image is not hidden: the form has the other two. */
+  .grid .cardactions > :not([title="Edit"]) {
+    display: none;
+  }
+  .grid .cardactions {
+    opacity: 1;
+  }
+}

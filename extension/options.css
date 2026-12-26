@@ -1,0 +1,30 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+main {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  display: grid;
+  gap: 28px;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+form,
+section {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+.g-field {
+  width: 100%;
+}
+section p {
+  color: var(--text-2);
+}
